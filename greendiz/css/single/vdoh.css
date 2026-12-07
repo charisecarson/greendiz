@@ -115,15 +115,15 @@ body.single-portfolio .site-header--dark {
     color: var(--vd-muted);
 }
 
-/* ---------- Hero ---------- */
-.vd-hero { padding: 0 0 56px; }
-.vd-hero .breadcrumbs { margin: 32px 0 36px; }
-.vd-hero__grid { display: grid; gap: 40px; align-items: center; }
+/* ---------- Hero (собранный первый экран без лишнего пустого места сверху) ---------- */
+.vd-hero { padding: 0 0 48px; }
+.vd-hero .breadcrumbs { margin: 18px 0 20px; }
+.vd-hero__grid { display: grid; gap: 32px; align-items: center; }
 .vd-hero__text { min-width: 0; }
 
 .vd-title {
     font-family: var(--vd-serif);
-    font-size: clamp(44px, 8.5vw, 88px);
+    font-size: clamp(40px, 6.2vw, 76px);
     font-weight: 500;
     line-height: 1.02;
     text-transform: none;
@@ -132,30 +132,30 @@ body.single-portfolio .site-header--dark {
 }
 
 .vd-tagline {
-    margin-top: 8px;
+    margin-top: 6px;
     font-family: var(--vd-hand);
-    font-size: clamp(26px, 4vw, 38px);
+    font-size: clamp(26px, 3.4vw, 36px);
     font-weight: 500;
     line-height: 1.15;
     color: var(--vd-accent);
 }
 
 .vd-lead {
-    margin-top: 22px;
-    max-width: 560px;
-    font-size: clamp(16px, 1.8vw, 20px);
+    margin-top: 18px;
+    max-width: 540px;
+    font-size: clamp(16px, 1.6vw, 19px);
     line-height: 1.55;
     color: var(--vd-ink);
 }
 
-.vd-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.vd-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
 .vd-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 50px;
-    padding: 12px 26px;
+    min-height: 48px;
+    padding: 12px 24px;
     border: 1.5px solid var(--vd-ink);
     border-radius: 999px;
     color: var(--vd-ink);
@@ -172,28 +172,28 @@ body.single-portfolio .site-header--dark {
 
 /* Штатные теги сайта .tags_list — сохраняем стиль темы, выравниваем под hero */
 .vd-hero .tags_list {
-    margin-top: 28px;
+    margin-top: 24px;
     justify-content: flex-start;
     color: var(--vd-muted);
 }
 
-/* Крупная композиция двух телефонов с мягкой подложкой */
+/* Два телефона в hero: помещаются в первый экран (768–900px) вместе с шапкой и крошками */
 .vd-hero__art {
     position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     align-items: start;
-    width: min(100%, 440px);
+    width: min(100%, 400px);
     margin: 0 auto;
-    padding: 16px 4px;
+    padding: 8px 0;
     isolation: isolate;
 }
 .vd-hero__art::before {
     content: "";
     position: absolute;
     z-index: -1;
-    width: 90%;
+    width: 88%;
     aspect-ratio: 1;
     left: 50%;
     top: 50%;
@@ -201,7 +201,7 @@ body.single-portfolio .site-header--dark {
     border-radius: 50%;
     background: var(--vd-tint);
 }
-.vd-hero__art .vd-phone:nth-child(1) { margin-top: 32px; }
+.vd-hero__art .vd-phone:nth-child(1) { margin-top: 24px; }
 
 /* ---------- Телефонный мокап ---------- */
 .vd-phone {
@@ -375,13 +375,13 @@ body.single-portfolio .site-header--dark {
 .vd-split__text p { margin-top: 16px; max-width: 500px; font-size: 17px; line-height: 1.6; }
 .vd-split__text .vd-h2 + p { margin-top: 20px; }
 
-/* ---------- Светлая и тёмная (компактная сбалансированная композиция) ---------- */
+/* ---------- Светлая и тёмная ---------- */
 .vd-theme { background: var(--vd-night); color: #F1EEE8; }
 .vd-theme .vd-h2 { color: #F1EEE8; }
 .vd-theme .vd-split__text p { color: #ccc8be; }
 .vd-theme__grid { display: grid; gap: 36px; align-items: center; }
 
-.vd-cmp { width: min(100%, 270px); margin: 0 auto; }
+.vd-cmp { width: min(100%, 300px); margin: 0 auto; }
 .vd-cmp__badges {
     display: flex;
     justify-content: space-between;
@@ -461,7 +461,7 @@ body.single-portfolio .site-header--dark {
     color: #c8c4bb;
 }
 
-/* ---------- Тесты (2 телефона крупнее, чем 4 в блоке «Моё») ---------- */
+/* ---------- Тесты ---------- */
 .vd-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .vd-pair figure:nth-child(2) { margin-top: 28px; }
 
@@ -555,7 +555,7 @@ body.single-portfolio .site-header--dark {
 /* ---------- ≥ 600 ---------- */
 @media (min-width: 600px) {
     .vdoh section { padding: 72px 0; }
-    .vd-hero { padding: 0 0 72px; }
+    .vd-hero { padding: 0 0 56px; }
     .vd-demo__plain { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .vd-facts ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .vd-grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
@@ -569,22 +569,30 @@ body.single-portfolio .site-header--dark {
 
 /* ---------- ≥ 960 ---------- */
 @media (min-width: 960px) {
-    .vdoh section { padding: 92px 0; }
-    .vd-hero { padding: 0 0 88px; }
-    .vd-hero .breadcrumbs { margin: 40px 0 48px; }
+    /* Единая ширина одного телефона для трёх секций — равна колонке в 4-колоночном «Моё» (314px на 1400px) */
+    .vdoh {
+        --vd-phone-gap: 32px;
+        --vd-phone-w: calc((min(100vw - 48px, 1352px) - var(--vd-phone-gap) * 3) / 4);
+    }
+
+    .vdoh section { padding: 88px 0; }
+
+    /* Hero: компактные крошки и телефоны ~240px, чтобы весь первый экран помещался на ноутбуке (768–900px) */
+    .vd-hero { padding: 0 0 56px; }
+    .vd-hero .breadcrumbs { margin: 18px 0 22px; }
     .vd-hero__grid {
-        grid-template-columns: minmax(0, 1fr) minmax(480px, 640px);
+        grid-template-columns: minmax(0, 1fr) minmax(380px, 500px);
         gap: clamp(32px, 4vw, 72px);
     }
     .vd-hero__art {
         width: 100%;
-        gap: 24px;
-        padding: 12px 0;
+        gap: 20px;
+        padding: 0;
     }
-    .vd-hero__art .vd-phone:nth-child(1) { margin-top: 48px; }
+    .vd-hero__art .vd-phone:nth-child(1) { margin-top: 28px; }
 
     .vd-demo__js {
-        grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+        grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
         gap: clamp(40px, 5vw, 80px);
         align-items: center;
     }
@@ -607,25 +615,24 @@ body.single-portfolio .site-header--dark {
 
     .vd-facts li { padding: 30px 28px; }
 
-    /* Светлая и тёмная: компактный центрированный сплит, телефон 270px всегда помещается в экран */
-    .vd-theme { padding: 76px 0; }
+    /* Единый размер телефонов (--vd-phone-w) в «Светлой и тёмной», «Тесте как разговоре» и «Моё» */
+    .vd-theme { padding: 68px 0; }
     .vd-theme__grid {
-        grid-template-columns: minmax(0, 480px) 270px;
+        grid-template-columns: minmax(0, 480px) var(--vd-phone-w);
         justify-content: center;
         gap: clamp(48px, 6vw, 96px);
     }
-    .vd-cmp { width: 270px; margin: 0; }
+    .vd-cmp { width: var(--vd-phone-w); margin: 0; }
 
-    /* Тест как разговор: 2 телефона заметно крупнее (~366px), чем 4 в «Моё» (~314px) */
     .vd-split--rev {
-        grid-template-columns: minmax(0, 760px) minmax(0, 1fr);
+        grid-template-columns: calc(var(--vd-phone-w) * 2 + var(--vd-phone-gap)) minmax(0, 1fr);
         gap: clamp(40px, 5vw, 80px);
     }
     .vd-split--rev .vd-pair { order: -1; }
-    .vd-pair { gap: 28px; }
+    .vd-pair { gap: var(--vd-phone-gap); }
 
-    .vd-grid4 { gap: 32px; }
-    .vd-cta { padding: 88px 0; }
+    .vd-grid4 { gap: var(--vd-phone-gap); }
+    .vd-cta { padding: 84px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
