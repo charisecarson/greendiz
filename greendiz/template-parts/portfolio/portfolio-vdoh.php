@@ -13,11 +13,11 @@ $app_url = 'https://vdoh-s-kotom.ru';
 $psy_url = 'https://psy.greendiz.ru';
 
 $slides = array(
-    array('breath',    'Дыхание',          'Кот показывает вдох и выдох, ты повторяешь. Ритм, образ, звук и вибрация настраиваются.'),
-    array('views',     'Десять образов',   'Круг, одуванчик, спираль, волна и другие. Выбираешь тот, на который приятно смотреть.'),
-    array('mood',      'Как ты сейчас?',   'Одно касание вместо анкеты. Приложение предлагает практики под твоё состояние.'),
-    array('wheel',     'Колесо эмоций',    'От «плохо» к точному слову: выбираешь сектор и даёшь имя чувству.'),
-    array('body',      'Карта тела',       'Касаешься места, где что-то чувствуешь, и выбираешь слово: сжато, тяжело, горячо.'),
+    array('breath',    'Дыхание',          'Кот показывает вдох и выдох, задавая спокойный темп. Ритм, образ, звук и вибрация настраиваются.'),
+    array('views',     'Десять образов',   'Круг, одуванчик, спираль, волна и другие — можно выбрать образ, на который приятно смотреть.'),
+    array('mood',      '«Как ты сейчас?»', 'Одно касание вместо анкеты. Приложение подбирает практики под текущее состояние.'),
+    array('wheel',     'Колесо эмоций',    'От «плохо» к точному слову: достаточно выбрать сектор и назвать чувство.'),
+    array('body',      'Карта тела',       'Можно отметить на силуэте место, где есть ощущение, и подобрать слово: сжато, тяжело, горячо.'),
     array('compass',   'Компас ценностей', 'Пять областей жизни. Компас рисуется по мере ответов и показывает, куда направить внимание.'),
     array('scenarios', 'Три сценария',     'Худший, средний и лучший исход одной тревожной мысли. Из них складывается план.'),
     array('warmup',    'Зарядка с котом',  'Упражнения нарисованы и подписаны. Два набора: на 10 и на 18 минут.'),
@@ -36,36 +36,45 @@ $ext = 'target="_blank" rel="noopener noreferrer"';
 <main class="vdoh">
 
     <section class="vd-hero">
-        <div class="vd-wrap vd-hero__grid">
-            <div class="vd-hero__text">
+        <div class="container">
             <?php if (function_exists('yoast_breadcrumb')) : ?>
-                <nav class="vd-crumbs"><?php yoast_breadcrumb('', ''); ?></nav>
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                    <?php yoast_breadcrumb('', ''); ?>
+                </nav>
             <?php endif; ?>
-            <p class="vd-kicker">Кейс · UX/UI, иллюстрация, разработка</p>
-            <h1 class="vd-title">Вдох с котом</h1>
-            <p class="vd-lead">Приложение, в котором кот дышит вместе с тобой. Некоммерческий проект психологической поддержки: 42 практики, 7 тестов и дневник. Всё хранится только на телефоне.</p>
-            <div class="vd-actions">
-                <a class="vd-btn vd-btn--primary" href="<?php echo esc_url($app_url); ?>" <?php echo $ext; ?>>Открыть приложение</a>
-                <a class="vd-btn" href="<?php echo esc_url($psy_url); ?>" <?php echo $ext; ?>>Сайты для психологов</a>
-            </div>
-            <ul class="vd-tags" aria-label="Теги">
-                <li>#UX/UI</li>
-                <li>#иллюстрация</li>
-                <li>#PWA</li>
-                <li>#mobile first</li>
-                <li>#ментальное здоровье</li>
-                <li>#некоммерческий</li>
-            </ul>
-            </div>
-            <div class="vd-hero__art" aria-hidden="true">
-                <div class="vd-phone"><div class="vd-phone__screen"><img src="<?php echo esc_url($img . 'slide-breath.jpg'); ?>" width="624" height="1334" decoding="async" alt=""></div></div>
-                <div class="vd-phone"><div class="vd-phone__screen"><img src="<?php echo esc_url($img . 'theme-dark.jpg'); ?>" width="624" height="1334" decoding="async" alt=""></div></div>
+
+            <div class="vd-hero__grid">
+                <div class="vd-hero__text">
+                    <h1 class="vd-title">Вдох с котом</h1>
+                    <p class="vd-tagline">здесь можно не торопиться</p>
+                    <p class="vd-lead">Приложение, в котором кот помогает выровнять дыхание. Некоммерческий проект психологической поддержки: 42 практики, 7 тестов и дневник. Все данные хранятся только на телефоне.</p>
+                    <div class="vd-actions">
+                        <a class="vd-btn vd-btn--primary" href="<?php echo esc_url($app_url); ?>" <?php echo $ext; ?>>Открыть приложение</a>
+                        <a class="vd-btn" href="<?php echo esc_url($psy_url); ?>" <?php echo $ext; ?>>Сайты для психологов</a>
+                    </div>
+                    <?php if (have_rows('tegi')) : ?>
+                        <ul class="tags_list" aria-label="Теги">
+                            <?php while (have_rows('tegi')) : the_row();
+                                $tag_item = get_sub_field('item');
+                                if ($tag_item) : ?>
+                                    <li>
+                                        <span>#</span><?php echo esc_html($tag_item); ?>
+                                    </li>
+                                <?php endif; ?>
+                            <?php endwhile; ?>
+                        </ul>
+                    <?php endif; ?>
+                </div>
+                <div class="vd-hero__art" aria-hidden="true">
+                    <div class="vd-phone"><div class="vd-phone__screen"><img src="<?php echo esc_url($img . 'slide-breath.jpg'); ?>" width="624" height="1334" decoding="async" alt=""></div></div>
+                    <div class="vd-phone"><div class="vd-phone__screen"><img src="<?php echo esc_url($img . 'theme-dark.jpg'); ?>" width="624" height="1334" decoding="async" alt=""></div></div>
+                </div>
             </div>
         </div>
     </section>
 
     <section class="vd-demo" aria-labelledby="vd-demo-title" data-vd-demo>
-        <div class="vd-wrap">
+        <div class="container">
             <h2 id="vd-demo-title" class="vd-h2">Восемь экранов, у&nbsp;каждого своя задача</h2>
 
             <div class="vd-demo__js" hidden>
@@ -102,10 +111,12 @@ $ext = 'target="_blank" rel="noopener noreferrer"';
             </div>
 
             <ul class="vd-demo__plain">
-                <?php foreach ($slides as $s) : ?>
+                <?php foreach ($slides as $s) :
+                    $alt_title = trim($s[1], '«»');
+                ?>
                     <li>
                         <figure>
-                            <div class="vd-phone"><div class="vd-phone__screen"><img src="<?php echo esc_url($img . 'slide-' . $s[0] . '.jpg'); ?>" width="624" height="1334" loading="lazy" decoding="async" alt="Экран «<?php echo esc_attr($s[1]); ?>»"></div></div>
+                            <div class="vd-phone"><div class="vd-phone__screen"><img src="<?php echo esc_url($img . 'slide-' . $s[0] . '.jpg'); ?>" width="624" height="1334" loading="lazy" decoding="async" alt="Экран «<?php echo esc_attr($alt_title); ?>»"></div></div>
                             <figcaption><strong><?php echo esc_html($s[1]); ?></strong><br><?php echo esc_html($s[2]); ?></figcaption>
                         </figure>
                     </li>
@@ -115,7 +126,7 @@ $ext = 'target="_blank" rel="noopener noreferrer"';
     </section>
 
     <section class="vd-facts" aria-label="Приложение в цифрах">
-        <div class="vd-wrap">
+        <div class="container">
             <ul>
                 <li><b>42</b><span>практики с интерактивом</span></li>
                 <li><b>7</b><span>тестов и чекапов</span></li>
@@ -126,33 +137,39 @@ $ext = 'target="_blank" rel="noopener noreferrer"';
     </section>
 
     <section class="vd-theme" aria-labelledby="vd-theme-title">
-        <div class="vd-wrap vd-split">
-            <div class="vd-split__text">
-                <h2 id="vd-theme-title" class="vd-h2">Светлая и тёмная</h2>
-                <p>Те же экраны ночью: фон на графите, акцент светлее. Потяни за линию, чтобы сравнить.</p>
-                <p>Тёплая бумага, линейная графика и ультрамарин только для действий. Кот, иллюстрации и интерфейс нарисованы мной.</p>
-            </div>
-            <figure class="vd-cmp" data-vd-compare>
-                <div class="vd-phone">
-                    <div class="vd-phone__screen vd-cmp__screen">
-                        <img src="<?php echo esc_url($img . 'theme-light.jpg'); ?>" width="624" height="1334" loading="lazy" decoding="async" alt="Дыхательный образ «одуванчик» в светлой теме">
-                        <img class="vd-cmp__dark" src="<?php echo esc_url($img . 'theme-dark.jpg'); ?>" width="624" height="1334" loading="lazy" decoding="async" alt="Тот же экран в тёмной теме">
-                        <span class="vd-cmp__line" aria-hidden="true"></span>
-                        <span class="vd-cmp__handle" aria-hidden="true"></span>
-                        <input class="vd-cmp__range" type="range" min="0" max="100" value="50" aria-label="Сравнить светлую и тёмную темы" hidden>
-                    </div>
+        <div class="container">
+            <div class="vd-theme__grid">
+                <div class="vd-split__text">
+                    <h2 id="vd-theme-title" class="vd-h2">Светлая и тёмная</h2>
+                    <p>Те же экраны ночью: фон на графите, акцент светлее. Потяните ползунок, чтобы сравнить.</p>
+                    <p>Тёплая бумага, линейная графика и ультрамарин только для действий. Кот, иллюстрации и интерфейс нарисованы мной.</p>
                 </div>
-                <figcaption>Светлая слева, тёмная справа</figcaption>
-            </figure>
+                <figure class="vd-cmp" data-vd-compare>
+                    <div class="vd-cmp__badges" aria-hidden="true">
+                        <span class="vd-cmp__badge vd-cmp__badge--light">Светлая</span>
+                        <span class="vd-cmp__badge vd-cmp__badge--dark">Тёмная</span>
+                    </div>
+                    <div class="vd-phone">
+                        <div class="vd-phone__screen vd-cmp__screen">
+                            <img src="<?php echo esc_url($img . 'theme-light.jpg'); ?>" width="624" height="1334" loading="lazy" decoding="async" alt="Дыхательный образ «одуванчик» в светлой теме">
+                            <img class="vd-cmp__dark" src="<?php echo esc_url($img . 'theme-dark.jpg'); ?>" width="624" height="1334" loading="lazy" decoding="async" alt="Тот же экран в тёмной теме">
+                            <input class="vd-cmp__range" type="range" min="0" max="100" value="50" aria-label="Сравнить светлую и тёмную темы" hidden>
+                            <span class="vd-cmp__line" aria-hidden="true"></span>
+                            <span class="vd-cmp__handle" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <figcaption class="vd-cmp__hint">← Потяните ползунок, чтобы сравнить →</figcaption>
+                </figure>
+            </div>
         </div>
     </section>
 
     <section class="vd-tests" aria-labelledby="vd-tests-title">
-        <div class="vd-wrap vd-split vd-split--rev">
+        <div class="container vd-split vd-split--rev">
             <div class="vd-split__text">
                 <h2 id="vd-tests-title" class="vd-h2">Тест как разговор</h2>
                 <p>Семь тестов и чекапов: тревога, стресс, выгорание, депрессия, самочувствие, потребности и ценности.</p>
-                <p>Кот задаёт по одному вопросу, ты отвечаешь касанием. В конце — результат и практики, которые подходят этому случаю.</p>
+                <p>Кот задаёт по одному вопросу, ответы выбираются касанием. В конце — результат и практики, подходящие под конкретный случай.</p>
             </div>
             <div class="vd-pair">
                 <figure>
@@ -168,9 +185,9 @@ $ext = 'target="_blank" rel="noopener noreferrer"';
     </section>
 
     <section class="vd-mine" aria-labelledby="vd-mine-title">
-        <div class="vd-wrap">
-            <h2 id="vd-mine-title" class="vd-h2">Записи остаются у тебя</h2>
-            <p class="vd-sub">Дневник настроения, статистика и история тестов хранятся на твоём устройстве. Их можно перенести файлом или удалить. Записи на экранах демонстрационные.</p>
+        <div class="container">
+            <h2 id="vd-mine-title" class="vd-h2">Записи остаются на устройстве</h2>
+            <p class="vd-sub">Дневник настроения, статистика и история тестов хранятся локально в памяти телефона. Их можно перенести файлом или удалить. Записи на экранах демонстрационные.</p>
             <ul class="vd-grid4">
                 <?php foreach ($mine as $m) : ?>
                     <li>
@@ -185,17 +202,18 @@ $ext = 'target="_blank" rel="noopener noreferrer"';
     </section>
 
     <section class="vd-making" aria-labelledby="vd-making-title">
-        <div class="vd-wrap">
+        <div class="container">
             <h2 id="vd-making-title" class="vd-h2">Как это сделано</h2>
             <div class="vd-cols">
                 <div>
                     <h3>Бумага, графит и один акцент</h3>
                     <p>Тёплый фон, линейная графика и ультрамарин только для действий. Ночью та же палитра на графите.</p>
                     <ul class="vd-sw" aria-label="Палитра">
-                        <li style="--c:#F4EFE6"><span></span>Бумага</li>
-                        <li style="--c:#1B1B1B"><span></span>Графит</li>
-                        <li style="--c:#2B44D6"><span></span>Акцент</li>
-                        <li style="--c:#DDE2FA"><span></span>Подсветка</li>
+                        <li class="vd-sw__item" style="--c:#F4EFE6;--fg:#1B1B1B"><span>Фон</span><code>#F4EFE6</code></li>
+                        <li class="vd-sw__item" style="--c:#FFFDF9;--fg:#1B1B1B"><span>Карточка</span><code>#FFFDF9</code></li>
+                        <li class="vd-sw__item" style="--c:#1B1B1B;--fg:#F1EEE8"><span>Текст</span><code>#1B1B1B</code></li>
+                        <li class="vd-sw__item" style="--c:#2B44D6;--fg:#FFFFFF"><span>Акцент</span><code>#2B44D6</code></li>
+                        <li class="vd-sw__item" style="--c:#DDE2FA;--fg:#1B1B1B"><span>Подсветка</span><code>#DDE2FA</code></li>
                     </ul>
                 </div>
                 <div>
@@ -204,20 +222,25 @@ $ext = 'target="_blank" rel="noopener noreferrer"';
                 </div>
                 <div>
                     <h3>Разработка в паре с ИИ</h3>
-                    <p>Концепцию, контент, дизайн и иллюстрации сделала я. Код писала вместе с ИИ-ассистентом Claude.</p>
+                    <p>Концепцию, контент, дизайн и иллюстрации сделала я. Код писала вместе с ИИ-ассистентом.</p>
                 </div>
             </div>
-            <p class="vd-credits"><strong>Кредиты.</strong> Анастасия Гриндиз — концепция, контент, UX/UI-дизайн, иллюстрации, разработка. Разработка в паре с ИИ-ассистентом Claude. Иконки: Lucide (ISC). Звуки: CC0 и общественное достояние.</p>
         </div>
     </section>
 
     <section class="vd-cta" aria-labelledby="vd-cta-title">
-        <div class="vd-wrap">
+        <div class="container">
             <h2 id="vd-cta-title" class="vd-h2">Нужен такой же продуманный сайт?</h2>
             <p>Я делаю сайты для психологов: с интерактивом, тестами и спокойным дизайном.</p>
-            <div class="vd-actions">
-                <a class="vd-btn vd-btn--light" href="<?php echo esc_url($psy_url); ?>" <?php echo $ext; ?>>Сайты для психологов</a>
-                <a class="vd-btn vd-btn--ghost" href="<?php echo esc_url($app_url); ?>" <?php echo $ext; ?>>Попробовать приложение</a>
+            <div class="vd-cta__cards">
+                <a class="vd-cta-card vd-cta-card--light" href="<?php echo esc_url($psy_url); ?>" <?php echo $ext; ?>>
+                    <span class="vd-cta-card__label">Сайты для психологов</span>
+                    <span class="vd-cta-card__url">psy.greendiz.ru</span>
+                </a>
+                <a class="vd-cta-card vd-cta-card--ghost" href="<?php echo esc_url($app_url); ?>" <?php echo $ext; ?>>
+                    <span class="vd-cta-card__label">Приложение «Вдох с котом»</span>
+                    <span class="vd-cta-card__url">vdoh-s-kotom.ru</span>
+                </a>
             </div>
         </div>
     </section>

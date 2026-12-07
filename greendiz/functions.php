@@ -336,7 +336,7 @@ function portfolio_single_enqueue_styles()
         wp_enqueue_style(
             'portfolio-single-' . $template_slug,
             get_template_directory_uri() . $css_relative,
-            array(),                  // зависимости
+            array('greendiz-style', 'greendiz-portfolio'), // зависимости
             filemtime($css_full_path) // версия по времени изменения файла
         );
     }
