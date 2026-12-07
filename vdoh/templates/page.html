@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-{{themeHash}}'; object-src 'none'; base-uri 'none'">
+  <title>{{title}}{{brand}}</title>
+  <meta name="description" content="{{desc}}">
+  <link rel="canonical" href="{{url}}">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Вдох с котом">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{desc}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="{{img}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="icon" href="/icon-192.png?v={{ver}}" type="image/png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/style.css?v={{ver}}">
+  <script>{{themeScript}}</script>
+  <script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body class="has-foot">
+  {{chrome}}
+  <main class="{{mainClass}}">
+    {{cover}}
+    <div class="cover-card"{{cardAttrs}}>
+      {{card}}
+    </div>
+    {{stage}}
+  </main>
+  <footer class="page-foot"><nav class="wrap" aria-label="Разделы"><div class="foot-main"><a href="/praktiki/">Практики</a><a href="/testy/">Тесты</a><a href="/stati/">Статьи</a></div><div class="foot-sub"><a href="/moe/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z"/></svg>Моё</a><a href="/o-proekte/">О проекте</a></div></nav></footer>
+  {{overlays}}
+  <script src="/js/header.js?v={{ver}}" defer></script>
+  {{scripts}}
+</body>
+</html>

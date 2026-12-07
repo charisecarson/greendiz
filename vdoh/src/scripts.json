@@ -1,0 +1,105 @@
+{
+  "shared": [],
+  "scripts": {
+    "js/audio.js": {
+      "strict": true,
+      "parts": [
+        "audio.js"
+      ]
+    },
+    "js/exercises.js": {
+      "parts": [
+        "data/exercises.js"
+      ]
+    },
+    "js/exercise-engine.js": {
+      "parts": [
+        "exercise-engine.js"
+      ]
+    },
+    "js/data.js": {
+      "strict": true,
+      "parts": [
+        "data/catalog.js",
+        "data/wheel.js",
+        "data/practices.js",
+        "data/steps.js",
+        "data/practice-meta.js",
+        "data/search.js",
+        "data/breath.js",
+        "data/shelves.js",
+        "data/tests.js",
+        "data/test-leads.js",
+        "data/mood.js",
+        "data/seo.js"
+      ]
+    },
+    "js/start-screen.js": {
+      "parts": [
+        "start-screen.js"
+      ]
+    },
+    "js/app.js": {
+      "wrap": true,
+      "parts": [
+        "app/core/dom.js",
+        "app/core/storage.js",
+        "app/core/format.js",
+        "app/core/ui.js",
+        "app/core/history.js",
+        "app/core/theme.js",
+        "app/core/menu.js",
+        "app/core/popup.js",
+        "app/core/popup-history.js",
+        "app/core/device.js",
+        "app/core/loop.js",
+        "app/core/icons.js",
+        "app/breath/views.js",
+        "app/breath/player.js",
+        "app/breath/settings.js",
+        "app/home/hero.js",
+        "app/catalog/env.js",
+        "app/catalog/id-list.js",
+        "app/catalog/cards.js",
+        "app/catalog/view.js",
+        "app/core/lists.js",
+        "app/mine/dates.js",
+        "app/tests/chat.js",
+        "app/tests/env.js",
+        "app/home/shelves.js",
+        "app/home/picker.js",
+        "app/home/mood.js",
+        "app/tests/results.js",
+        "app/tests/shelf.js",
+        "app/home/share.js",
+        "app/core/offline.js",
+        "app/core/install.js",
+        "app/mine/records.js",
+        "app/core/router.js"
+      ]
+    },
+    "js/header.js": {
+      "parts": [
+        "app/core/offline.js",
+        "pages/header.js"
+      ]
+    }
+  },
+  "bundles": {
+    "js/breath-page.js": "pages/breath-page.js",
+    "js/praktiki-page.js": "pages/praktiki-page.js",
+    "js/testy-page.js": "pages/testy-page.js",
+    "js/test-page.js": "pages/test-page.js",
+    "js/light-page.js": "pages/light-page.js",
+    "js/store-page.js": "pages/store-page.js",
+    "js/mine-page.js": "pages/mine-page.js",
+    "js/flow-page.js": "pages/flow-page.js",
+    "js/sos-page.js": "pages/sos-page.js"
+  },
+  "lite": {
+    "pages/praktiki-page.js": {
+      "replace": "data/practices.js",
+      "fields": ["id", "slug", "title", "short", "desc", "kind", "feel", "want", "min", "quiet", "priority", "durationLabel", "durationSeconds", "draft", "why", "how"]
+    }
+  }
+}

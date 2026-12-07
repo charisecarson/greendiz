@@ -1,0 +1,13 @@
+{
+  "name": "vdoh-validation",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "acorn": "8.19.0",
+    "esbuild": "0.28.2",
+    "eslint-scope": "9.1.2",
+    "linkedom": "0.18.12"
+  }
+}

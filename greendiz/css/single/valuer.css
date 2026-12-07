@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Case Study — «Мой оценщик» – уникальные стили
+   ========================================================================== */
+
+body.single-portfolio {
+    background-color: #445D9F;
+    overflow-x: hidden;
+}
+
+.about_project h3 {
+    color: white;
+}
+
+.about_project {
+    color: #dadfec;
+}
+
+.reshenie table td {
+    flex-basis: initial;
+    flex-shrink: 1;
+    flex-grow: 1;
+    width: auto !important;
+}
+
+.reshenie table tr {
+    gap: 20px;
+}
+
+.reshenie img {
+    width: 218px;
+    min-width: 218px;
+}
+
+.more_img > div {
+    gap: 10px;
+}
+
+/* Tablet (≥540px) */
+@media (min-width: 540px) {
+    .more_img {
+        margin-top: -60px;
+    }
+
+    .more_img > .left {
+        padding-top: 120px;
+    }
+}
+
+/* Desktop (≥1200px) */
+@media (min-width: 1200px) {
+    .more_img > .left {
+        padding-top: 100px;
+    }
+
+    .more_img {
+        gap: 20px;
+        flex-wrap: nowrap;
+        margin-top: -20px;
+    }
+}

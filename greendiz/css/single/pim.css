@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Single Portfolio — PIM SOLUTION custom
+   ========================================================================== */
+
+.pim-hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 200px 0 300px;
+}
+
+.pim-hero__logo {
+    display: block;
+    max-width: 557px;
+    margin: 0 auto;
+}
+
+.pim-hero__logo img {
+    width: 100%;
+    height: auto;
+}
+
+/* Blocks */
+.pim-block {
+    padding: 80px 0;
+}
+
+.pim-block--gray {
+    background: #e7e7e7;
+    color: var(--color-text);
+}
+
+.pim-block--dark {
+    background: #848484;
+    color: var(--color-white);
+    padding: 80px 0;
+}
+
+.pim-block--light-gray {
+    background: #ececec;
+    color: var(--color-text);
+}
+
+.pim-block--other {
+    background: #6b748b;
+    color: var(--color-white);
+    padding: 60px 0;
+}
+
+.pim-block__title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+.pim-block__subtitle {
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+/* Grid layouts */
+.pim-block__grid {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.pim-block__grid--text-left .pim-block__text {
+    flex: 0 0 35%;
+}
+
+.pim-block__grid--text-left .pim-block__slider {
+    flex: 1 1 auto;
+}
+
+.pim-block__grid--slider-left .pim-block__slider {
+    flex: 1 1 auto;
+}
+
+.pim-block__grid--slider-left .pim-block__text {
+    flex: 0 0 30%;
+}
+
+.pim-block__text h3 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    color: #26263d;
+    margin-bottom: 16px;
+}
+
+.pim-block__text p {
+    font-size: 16px;
+    color: #26263d;
+    line-height: 1.6;
+}
+
+/* Full width images */
+.pim-block__full-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Sliders */
+.pim-block__slider {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.pim-block__slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Related projects */
+.pim-related {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.pim-related__item {
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--color-white);
+    transition: transform 0.2s ease;
+}
+
+.pim-related__item:hover {
+    transform: translateY(-4px);
+}
+
+.pim-related__image img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.pim-related__meta {
+    padding: 24px;
+}
+
+.pim-related__meta h4 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.pim-related__meta p {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 12px;
+}
+
+.pim-related__tags {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* Responsive for PIM */
+@media (max-width: 1100px) {
+    .pim-block__grid {
+        flex-direction: column;
+    }
+
+    .pim-block__grid--text-left .pim-block__text,
+    .pim-block__grid--slider-left .pim-block__text {
+        flex: 1 1 auto;
+    }
+
+    .pim-related {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .pim-hero {
+        padding: 120px 0 180px;
+    }
+
+    .pim-block {
+        padding: 40px 0;
+    }
+
+    .pim-related {
+        grid-template-columns: 1fr;
+    }
+}
+

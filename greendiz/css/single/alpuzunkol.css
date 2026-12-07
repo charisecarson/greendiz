@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Case Study — «GipnoPro» – уникальные стили
+   ========================================================================== */
+
+body.single-portfolio {
+    background-color: #D8DDC6;
+    overflow-x: hidden;
+}
+.about_project {
+    color: var(--color-text);
+}
+.more_img img.text {
+    border-radius: 0;
+}
+.more_img .right .shadow {
+    box-shadow: 5px 18px 18px #b8bda4;
+}
+.more_img .left .shadow {
+    box-shadow: -5px 18px 18px #b8bda4;
+}
+

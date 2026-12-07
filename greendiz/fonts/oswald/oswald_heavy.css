@@ -1,0 +1,9 @@
+@font-face {
+	font-family: 'Oswald Heavy';
+	src: url('../fonts/oswald_heavy.eot'); /* IE 9 Compatibility Mode */
+	src: url('../fonts/oswald_heavy.eot?#iefix') format('embedded-opentype'), /* IE < 9 */
+		url('../fonts/oswald_heavy.woff2') format('woff2'), /* Super Modern Browsers */
+		url('../fonts/oswald_heavy.woff') format('woff'), /* Firefox >= 3.6, any other modern browser */
+		url('../fonts/oswald_heavy.ttf') format('truetype'), /* Safari, Android, iOS */
+		url('../fonts/oswald_heavy.svg#oswald_heavy') format('svg'); /* Chrome < 4, Legacy iOS */
+}

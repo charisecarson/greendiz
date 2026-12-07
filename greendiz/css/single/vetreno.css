@@ -1,0 +1,41 @@
+body.single-portfolio {
+    background-color: #ECF4FA;
+}
+
+.zadacha {
+    margin-right: 180px;
+}
+
+.about_project {
+    color: var(--color-cold-gray-4);
+}
+
+.tree-menu {
+    align-self: flex-start;
+}
+
+.more_img .right .shadow {
+    box-shadow: 4px 7px 14px #c3d0db;
+}
+
+.more_img .left .shadow {
+    box-shadow: -4px 7px 14px #c3d0db;
+}
+
+.case_otzyv.mob_hidden {
+    box-shadow: 4px 7px 14px #c3d0db;
+    margin-top: 30px;
+}
+
+/* Tablet (≥540px) */
+@media (min-width: 540px) {
+    .more_img {
+        margin-top: 50px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .zadacha {
+        margin-right: 0;
+    }
+}

@@ -1,0 +1,9 @@
+@font-face {
+	font-family: 'Oswald Light';
+	src: url('../fonts/oswald_light.eot'); /* IE 9 Compatibility Mode */
+	src: url('../fonts/oswald_light.eot?#iefix') format('embedded-opentype'), /* IE < 9 */
+		url('../fonts/oswald_light.woff2') format('woff2'), /* Super Modern Browsers */
+		url('../fonts/oswald_light.woff') format('woff'), /* Firefox >= 3.6, any other modern browser */
+		url('../fonts/oswald_light.ttf') format('truetype'), /* Safari, Android, iOS */
+		url('../fonts/oswald_light.svg#oswald_light') format('svg'); /* Chrome < 4, Legacy iOS */
+}

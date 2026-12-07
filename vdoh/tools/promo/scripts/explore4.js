@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+const RAWS = '/home/user/greendiz/vdoh/tools/promo/work/stills';
+const w = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const br = await chromium.launch();
+  const c = await br.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'ru-RU' });
+  c.setDefaultTimeout(4000);
+  await c.addInitScript(() => { try { localStorage.setItem('vdoh-intro-seen', '1'); } catch (e) {} });
+  let p = await c.newPage(); await p.goto('http://localhost:8765/praktiki/karta-tela/', { waitUntil: 'networkidle' }); await p.getByText('Начать практику').first().tap(); await w(1500);
+  await p.screenshot({ path: RAWS + '/x-b0.png' });
+  await p.touchscreen.tap(195, 300); await w(800);
+  await p.getByText('сжато', { exact: true }).tap(); await w(300); await p.getByText('колотится', { exact: true }).tap(); await w(500);
+  await p.screenshot({ path: RAWS + '/x-b1.png' });
+  await p.getByRole('button', { name: 'Готово' }).tap(); await w(1200);
+  await p.screenshot({ path: RAWS + '/x-b2.png' });
+  await p.touchscreen.tap(195, 440).catch(() => {}); await w(800); await p.screenshot({ path: RAWS + '/x-b3.png' });
+  p = await c.newPage(); await p.goto('http://localhost:8765/praktiki/tri-scenariya/', { waitUntil: 'networkidle' }); await p.getByText('Начать практику').first().tap(); await w(1500);
+  await p.locator('textarea').first().fill('Не успею сдать проект вовремя'); await w(300);
+  await p.locator('button:has-text("Дальше")').first().tap(); await w(1200); await p.screenshot({ path: RAWS + '/x-s1.png' });
+  await p.locator('textarea').first().fill('Попрошу ещё два дня, сдам то, что готово').catch(() => {}); await p.locator('button:has-text("Дальше")').first().tap().catch(() => {}); await w(1200); await p.screenshot({ path: RAWS + '/x-s2.png' });
+  await br.close();
+})().catch(e => { console.error(e.message); process.exit(1); });
