@@ -26,7 +26,7 @@ $vk       = get_field('vk', get_option('page_on_front'));
                 <!-- Кнопка «Виртуальный офис» -->
                 <div class="site-footer__office">
                     <a href="https://office.greendiz.ru/" target="_blank" rel="noopener noreferrer" class="site-footer__office-btn">
-                        <span class="icon-arrow-up-right"></span> Онлайн-офиc
+                        <span class="icon-arrow-up-right"></span> Онлайн-офис
                     </a>
                 </div>
             </div>
@@ -35,8 +35,9 @@ $vk       = get_field('vk', get_option('page_on_front'));
             <nav class="site-footer__nav" aria-label="Навигация в футере">
                 <ul class="site-footer__menu">
                     <li><a href="<?php echo esc_url(home_url('/')); ?>">Обо мне</a></li>
+                    <li><a href="https://psy.greendiz.ru/" target="_blank" rel="noopener" class="site-footer__link--accent">Сайты для психологов ↗</a></li>
                     <li><a href="<?php echo esc_url(home_url('/portfolio/')); ?>">Портфолио</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/blog/obshhaya-informacziya/faq//')); ?>">FAQ</a></li>
+                    <li><a href="<?php echo esc_url(home_url('/blog/obshhaya-informacziya/faq/')); ?>">FAQ</a></li>
                     <li><a href="<?php echo esc_url(home_url('/blog/')); ?>">Полезные статьи</a></li>
                 </ul>
             </nav>
@@ -98,7 +99,10 @@ $vk       = get_field('vk', get_option('page_on_front'));
         <!-- Нижняя строка -->
         <div class="site-footer__bottom">
             <p class="site-footer__copy">Все права защищены © <?php echo date('Y'); ?></p>
-            <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>" class="site-footer__privacy">Политика конфиденциальности</a>
+            <div class="site-footer__legal">
+                <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>" class="site-footer__privacy">Политика обработки ПДн</a>
+                <button type="button" class="site-footer__privacy site-footer__cookie-btn" data-cookie-settings>Настройки cookie</button>
+            </div>
         </div>
     </div>
 </footer>

@@ -105,25 +105,7 @@
 })();
 
 
-/**
- * Cookie consent banner
- */
-(function () {
-    var notice = document.getElementById('cookie-notice');
-    var acceptButton = document.getElementById('cookie-notice-accept');
-
-    if (localStorage.getItem('cookie_notice_hidden') === '1') {
-        if (notice) notice.style.display = 'none';
-        return;
-    }
-
-    if (acceptButton) {
-        acceptButton.addEventListener('click', function () {
-            if (notice) notice.style.display = 'none';
-            localStorage.setItem('cookie_notice_hidden', '1');
-        });
-    }
-})();
+/* Cookie consent перенесён в js/cookie-consent.js */
 
 
 

@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Contacts Page (page-contacts.php) — Mobile-first
+   ========================================================================== */
+
+.site-main.contacts-page {
+    padding: 40px 0 72px;
+    background: var(--color-blue-1);
+    color: var(--color-text);
+}
+
+.contacts-page .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+    margin-bottom: 24px;
+}
+
+.contacts-page .breadcrumbs a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contacts-page .breadcrumbs a:hover {
+    color: var(--color-blue-dark-3);
+}
+
+.contacts-page .breadcrumbs strong {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.contacts-page__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.contacts-page__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 200;
+    line-height: 1.08;
+    text-transform: uppercase;
+    color: var(--color-text);
+}
+
+.contacts-page__intro {
+    margin: 0;
+    max-width: 460px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.contacts-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contacts-card {
+    background: var(--color-white);
+    border-radius: 24px;
+    padding: 28px 22px;
+    border: 1px solid #e3e7f3;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    flex: 1;
+}
+
+.contacts-row {
+    padding-bottom: 22px;
+    border-bottom: 1px solid #ebeff7;
+}
+
+.contacts-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.contacts-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 10px;
+}
+
+.contacts-big-link {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    word-break: break-word;
+}
+
+.contacts-big-link:hover {
+    color: var(--color-blue-dark-3);
+}
+
+.contacts-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.contacts-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--color-blue-2);
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contacts-pill:hover {
+    background: var(--color-blue-dark-3);
+    color: var(--color-white);
+}
+
+.contacts-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 24px;
+}
+
+.contacts-links a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.contacts-links a:hover {
+    color: var(--color-blue-dark-3);
+    border-color: var(--color-blue-dark-3);
+}
+
+/* Psy Strip */
+.contacts-psy {
+    background: var(--color-cold-gray-3);
+    color: var(--color-white);
+    border-radius: 24px;
+    padding: 26px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.contacts-psy__title {
+    margin: 0 0 4px;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--color-white);
+}
+
+.contacts-psy__text {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.contacts-psy__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: var(--color-accent-1);
+    color: #16171a;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contacts-psy__btn:hover {
+    background: #d5ff47;
+    transform: translateY(-2px);
+}
+
+/* Form Card */
+.contacts-form-card {
+    background: var(--color-cold-gray-3);
+    color: var(--color-white);
+    border-radius: 24px;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.contacts-form__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 14px;
+}
+
+.contacts-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-accent-1);
+    flex-shrink: 0;
+}
+
+.contacts-form__title {
+    margin: 0 0 12px;
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.12;
+    text-transform: uppercase;
+    color: var(--color-white);
+}
+
+.contacts-form__desc {
+    margin: 0 0 28px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* Fluent Forms styling inside graphite card */
+.contacts-form__body .fluentform .ff-el-input--label label {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.contacts-form__body .fluentform .ff-el-form-control {
+    width: 100%;
+    font-family: var(--font-base);
+    font-size: 15px;
+    color: var(--color-white);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    padding: 14px 18px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contacts-form__body .fluentform .ff-el-form-control::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.contacts-form__body .fluentform .ff-el-form-control:focus {
+    outline: none;
+    border-color: var(--color-accent-1);
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--color-white);
+}
+
+.contacts-form__body .fluentform .ff-el-form-check-label,
+.contacts-form__body .fluentform .ff-el-tc {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 13px;
+}
+
+.contacts-form__body .fluentform .ff-el-form-check-label a,
+.contacts-form__body .fluentform .ff-el-tc a {
+    color: var(--color-accent-2);
+}
+
+.contacts-form__body .fluentform .ff-btn-submit {
+    width: 100%;
+    padding: 18px 28px;
+    border: none;
+    border-radius: 999px;
+    background: var(--color-accent-1);
+    color: #16171a;
+    font-family: var(--font-base);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contacts-form__body .fluentform .ff-btn-submit:hover {
+    background: #d5ff47;
+    transform: translateY(-2px);
+}
+
+.contacts-form__body .fluentform .ff-message-success {
+    color: var(--color-accent-1);
+    background: rgba(196, 255, 3, 0.08);
+    border: 1px solid rgba(196, 255, 3, 0.3);
+    border-radius: 14px;
+    padding: 18px 20px;
+    font-size: 15px;
+}
+
+.contacts-extra {
+    margin-top: 40px;
+    font-size: 16px;
+    color: var(--color-text);
+}
+
+@media (min-width: 769px) {
+    .site-main.contacts-page {
+        padding: 56px 0 96px;
+    }
+
+    .contacts-page__head {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        margin-bottom: 48px;
+    }
+
+    .contacts-page__title {
+        font-size: 56px;
+    }
+
+    .contacts-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 28px;
+    }
+
+    .contacts-card,
+    .contacts-form-card {
+        border-radius: 30px;
+        padding: 44px;
+    }
+
+    .contacts-psy {
+        padding: 28px 36px;
+    }
+
+    .contacts-big-link {
+        font-size: 32px;
+    }
+
+    .contacts-form__title {
+        font-size: 38px;
+    }
+}

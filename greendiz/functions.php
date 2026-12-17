@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('GREENDIZ_VERSION', '1.0');
+define('GREENDIZ_VERSION', '1.4');
 
 add_action('after_setup_theme', function () {
     load_theme_textdomain('greendiz', get_template_directory() . '/languages');
@@ -67,6 +67,14 @@ add_action('wp_enqueue_scripts', function () {
             true
         );
 
+        wp_enqueue_script(
+            'greendiz-cookie-consent',
+            get_template_directory_uri() . '/js/cookie-consent.js',
+            array(),
+            GREENDIZ_VERSION,
+            true
+        );
+
         return;
     }
 
@@ -121,8 +129,18 @@ add_action('wp_enqueue_scripts', function () {
         );
     }
 
+    // ===== contacts.css =====
+    if (is_page('contacts') || is_page_template('page-contacts.php')) {
+        wp_enqueue_style(
+            'greendiz-contacts',
+            get_template_directory_uri() . '/css/contacts.css',
+            array('greendiz-style'),
+            GREENDIZ_VERSION
+        );
+    }
+
     // ===== blog.css =====
-    if (is_single() || is_archive() || is_home() || is_search() || ( is_page() && ! is_page_template() )) {
+    if (is_single() || is_archive() || is_home() || is_search() || ( is_page() && ! is_page_template() && ! is_page('contacts') )) {
         wp_enqueue_style(
             'greendiz-blog',
             get_template_directory_uri() . '/css/blog.css',
@@ -140,6 +158,15 @@ add_action('wp_enqueue_scripts', function () {
         true
     );
 
+    // ===== Cookie Consent + Opt-in Yandex.Metrika =====
+    wp_enqueue_script(
+        'greendiz-cookie-consent',
+        get_template_directory_uri() . '/js/cookie-consent.js',
+        array(),
+        GREENDIZ_VERSION,
+        true
+    );
+
 
 });
 
@@ -148,15 +175,18 @@ add_action('wp_enqueue_scripts', function () {
  * Cookie consent banner
  */
 function my_cookie_notice() {
-    // Не показываем на главной странице (статическая или блог)
-    if ( is_front_page() || greendiz_is_vibe_landing()) {
-        return;
-    }
     ?>
-    <!-- Уведомление о cookies -->
-    <div id="cookie-notice" class="cookie-notice">
-        <span class="cookie-notice__text">Тут используются cookies</span>
-        <button id="cookie-notice-accept" class="site-footer__social">Хорошо</button>
+    <div id="cookie-notice" class="cookie-notice" role="region" aria-label="Уведомление о cookie" hidden>
+        <p class="cookie-notice__text">Сайт использует cookie и Яндекс.Метрику</p>
+        <p class="cookie-notice__links">
+            <a href="<?php echo esc_url(home_url('/analytics-consent/')); ?>" target="_blank" rel="noopener noreferrer">Согласие</a>
+            <span aria-hidden="true"> · </span>
+            <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>" target="_blank" rel="noopener noreferrer">Политика</a>
+        </p>
+        <div class="cookie-notice__actions">
+            <button type="button" id="cookie-notice-accept" class="cookie-notice__btn cookie-notice__btn--accept">Принять</button>
+            <button type="button" id="cookie-notice-reject" class="cookie-notice__btn cookie-notice__btn--reject">Отказаться</button>
+        </div>
     </div>
     <?php
 }

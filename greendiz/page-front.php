@@ -8,6 +8,7 @@ get_header(); ?>
 <main class="site-main front-page">
     <?php get_template_part('template-parts/front/hero'); ?>
     <?php get_template_part('template-parts/front/about-approach'); ?>
+    <?php get_template_part('template-parts/front/specializations'); ?>
     <?php get_template_part('template-parts/front/portfolio'); ?>
     <?php get_template_part('template-parts/front/process'); ?>
     <?php get_template_part('template-parts/front/guarantees'); ?>

@@ -2286,3 +2286,109 @@ body.is-scrolled .site-header__menu-btn--fixed {
     }
 
 }
+
+/* ==========================================================================
+   Cookie Consent Banner (152-ФЗ Opt-in, compact borderless)
+   ========================================================================== */
+
+.cookie-notice[hidden] {
+    display: none !important;
+}
+
+.cookie-notice {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    left: auto;
+    z-index: 9999;
+    width: calc(100% - 40px);
+    max-width: 340px;
+    background: #232427;
+    color: #ffffff;
+    border: none;
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cookie-notice__text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #ffffff;
+}
+
+.cookie-notice__links {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.cookie-notice__links a {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+.cookie-notice__links a:hover {
+    color: #C4FF03;
+}
+
+.cookie-notice__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 6px;
+}
+
+.cookie-notice__btn {
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cookie-notice__btn--accept {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #C4FF03;
+    color: #16171a;
+}
+
+.cookie-notice__btn--accept:hover {
+    background: #d5ff47;
+    transform: translateY(-1px);
+}
+
+.cookie-notice__btn--reject {
+    padding: 6px 2px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.cookie-notice__btn--reject:hover {
+    color: #ffffff;
+}
+
+.site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+.site-footer__cookie-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}

@@ -2,54 +2,8 @@
 <html <?php language_attributes(); ?>>
 
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-11KDBN9Z2P"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-
-        gtag('config', 'G-11KDBN9Z2P');
-    </script>
-
-
-    <meta name="yandex-verification" content="19120eb690559744" />
-
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function(m, e, t, r, i, k, a) {
-            m[i] = m[i] || function() {
-                (m[i].a = m[i].a || []).push(arguments)
-            };
-            m[i].l = 1 * new Date();
-            for (var j = 0; j < document.scripts.length; j++) {
-                if (document.scripts[j].src === r) {
-                    return;
-                }
-            }
-            k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-        })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
-
-        ym(21215953, 'init', {
-            clickmap: true,
-            referrer: document.referrer,
-            url: location.href,
-            accurateTrackBounce: true,
-            trackLinks: true
-        });
-    </script>
-    <noscript>
-        <div><img src="https://mc.yandex.ru/watch/21215953" style="position:absolute; left:-9999px;" alt="" /></div>
-    </noscript>
-    <!-- /Yandex.Metrika counter -->
-
-
-
-
-    <meta charset="<?php bloginfo('charset'); ?>">
+<meta name="yandex-verification" content="19120eb690559744" />
+<meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="profile" href="https://gmpg.org/xfn/11">
     <?php wp_head(); ?>
@@ -136,6 +90,7 @@
 
             <nav class="menu-overlay__nav" aria-label="Основная навигация">
                 <a href="#about" class="menu-overlay__link">Обо мне</a>
+                <a href="https://psy.greendiz.ru/" target="_blank" rel="noopener" class="menu-overlay__link menu-overlay__link--accent">Сайты для психологов ↗</a>
                 <a href="<?php echo esc_url(home_url('/portfolio/')); ?>" class="menu-overlay__link">Портфолио</a>
                 <a href="<?php echo esc_url(home_url()); ?>#pricing" class="menu-overlay__link">Стоимость</a>
                 <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts')) ?: home_url('/blog/')); ?>" class="menu-overlay__link">Полезные статьи</a>
